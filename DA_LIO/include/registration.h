@@ -36,11 +36,11 @@ public:
     gtsam::Vector evaluateError(const gtsam::Pose3 &pose, boost::optional<gtsam::Matrix &> H1 = boost::none) const {
 
         gtsam::Matrix36 Hpose;
-        gtsam::Point3 point_in_world = pose.transform_from(curr_point_, H1 ? &Hpose : 0);
+        gtsam::Point3 point_in_world = pose.transformFrom(curr_point_, H1 ? &Hpose : 0);
 
         gtsam::Vector1 residual;
         gtsam::Matrix13 Hnorm, Hpoint;
-        residual(0) = plane_unit_norm_.dot(point_in_world, Hnorm, Hpoint) + d_;
+        residual(0) = gtsam::dot(plane_unit_norm_, point_in_world, Hnorm, Hpoint) + d_;
 
         if (H1) {
             H1->resize(1, 6);
@@ -125,7 +125,7 @@ public:
 
         gtsam::Vector1 residual;
 
-        residual(0) = w_ * (plane_unit_norm_.dot(point_in_L0, Hnorm, Hpoint) + d_);
+        residual(0) = w_ * (gtsam::dot(plane_unit_norm_, point_in_L0, Hnorm, Hpoint) + d_);
 
         if (H1) {
             H1->resize(1, 6);
