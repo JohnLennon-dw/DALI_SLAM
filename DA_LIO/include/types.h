@@ -66,7 +66,7 @@ struct CalibData {
     gtsam::Pose3 scan_end_pose;
     gtsam::Pose3 scan_start_pose_fused; // lidar pose fused by lidar constraint and imu constraint
     gtsam::Pose3 scan_end_pose_fused;
-    vector<ImuData> imu_data;
+    std::vector<ImuData> imu_data;
     ITPointCloud raw_scan;
 };
 

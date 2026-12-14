@@ -33,7 +33,7 @@ public:
             : gtsam::NoiseModelFactor1<gtsam::Pose3>(noise_model, pose_key),
               curr_point_(curr_point), plane_unit_norm_(plane_unit_norm), d_(d) {}
 
-    gtsam::Vector evaluateError(const gtsam::Pose3 &pose, boost::optional<gtsam::Matrix &> H1 = boost::none) const {
+    gtsam::Vector evaluateError(const gtsam::Pose3 &pose, gtsam::Matrix *H1 = nullptr) const {
 
         gtsam::Matrix36 Hpose;
         gtsam::Point3 point_in_world = pose.transformFrom(curr_point_, H1 ? &Hpose : 0);
@@ -117,8 +117,8 @@ public:
               curr_point_(curr_point), plane_unit_norm_(plane_unit_norm), d_(d), w_(w), pose_I0toG_(pose_I0toG) {}
 
     gtsam::Vector evaluateError(const gtsam::Pose3 &pose_ItoG, const gtsam::Pose3 &pose_LtoI,
-                                const boost::optional<gtsam::Matrix &> H1 = boost::none,
-                                const boost::optional<gtsam::Matrix &> H2 = boost::none) const {
+                                gtsam::Matrix *H1 = nullptr,
+                                gtsam::Matrix *H2 = nullptr) const {
         gtsam::Point3 point_in_L0 = pose_LtoI.inverse() * pose_I0toG_.inverse() * pose_ItoG * pose_LtoI * curr_point_;
 
         gtsam::Matrix13 Hnorm, Hpoint;
