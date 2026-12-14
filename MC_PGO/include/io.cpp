@@ -27,7 +27,7 @@ void parseLivoxLidar(const livox_ros_driver::CustomMsgConstPtr &msg, int point_f
 
     for (int i = 0; i < point_num; i += point_filter_num)
     {
-        if (((msg->points[i].tag & 0x30) == 0x10) /// tag is in binary format and we need 00100000
+        if (((msg->points[i].tag & 0x30) == 0x10 || (msg->points[i].tag & 0x30) == 0x00) /// tag is in binary format and we need 00100000
             && (!std::isnan(msg->points[i].x)) && (!std::isnan(msg->points[i].y)) && (!std::isnan(msg->points[i].z)))
         {
             PointXYZIT pt;
