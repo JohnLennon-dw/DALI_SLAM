@@ -132,7 +132,7 @@ int main(int argc, char **argv) {
 
     //2.load rosbag information
     vector<ImuData> imu_data;
-    double imu_dt;
+    double imu_dt = 0.0; // loadImuDataFromRosbag accumulates into dt.
     int point_filter_num = 3;
     loadImuDataFromRosbag(rosbag_path, imu_data, imu_dt);
     vector<LidarData> lidar_data;
