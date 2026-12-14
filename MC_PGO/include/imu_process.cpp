@@ -40,7 +40,7 @@ void imu_initialization(const std::vector<ImuData> &imu_data, gtsam::Pose3 &T_I0
         w_avg1 += data.wm;
     }
     a_avg1 /= imu_data.size();
-    cout << "a_avg: " << a_avg1 << std::endl;
+    std::cout << "a_avg: " << a_avg1 << std::endl;
     w_avg1 /= imu_data.size();
 
     // Get z axis, which is g in I0
