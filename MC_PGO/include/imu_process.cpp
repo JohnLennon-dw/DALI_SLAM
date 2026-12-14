@@ -64,7 +64,7 @@ void imu_initialization(const std::vector<ImuData> &imu_data, gtsam::Pose3 &T_I0
     r_GtoI0.block(0, 1, 3, 1) = y_axis;
     r_GtoI0.block(0, 2, 3, 1) = z_axis;
     T_I0toG = gtsam::Pose3(gtsam::Rot3(r_GtoI0.inverse()), gtsam::Point3());
-    cout << "T_I0toG: " << std::endl;
+    std::cout << "T_I0toG: " << std::endl;
     T_I0toG.print();
 
     ///Set our biases equal to our noise
