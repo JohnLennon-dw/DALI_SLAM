@@ -346,10 +346,10 @@ void writePoseFile(std::string path, std::vector<PoseData> &pose_data)
                  << pose_data[j].pose.translation().x() << " "
                  << pose_data[j].pose.translation().y() << " "
                  << pose_data[j].pose.translation().z() << " "
-                 << pose_data[j].pose.rotation().quaternion()[1] << " "
-                 << pose_data[j].pose.rotation().quaternion()[2] << " "
-                 << pose_data[j].pose.rotation().quaternion()[3] << " "
-                 << pose_data[j].pose.rotation().quaternion()[0] << std::endl;
+                 << pose_data[j].pose.rotation().toQuaternion().x() << " "
+                 << pose_data[j].pose.rotation().toQuaternion().y() << " "
+                 << pose_data[j].pose.rotation().toQuaternion().z() << " "
+                 << pose_data[j].pose.rotation().toQuaternion().w() << std::endl;
     }
     ofs_pose.close();
 }
