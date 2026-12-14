@@ -12,6 +12,7 @@
 #include <pcl_conversions/pcl_conversions.h>
 #include <experimental/filesystem>
 
+using namespace std;
 namespace fs = std::experimental::filesystem;
 
 bool compare_time_func (LidarData lidar_data1, LidarData lidar_data2) { return (lidar_data1.start_time_s < lidar_data2.start_time_s); }
